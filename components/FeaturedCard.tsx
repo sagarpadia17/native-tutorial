@@ -9,7 +9,7 @@ export default function FeaturedCard({ property }: { property: Property }) {
 
   return (
     <TouchableOpacity
-      //   onPress={() => router.push(`/(root)/property/${property.id}`)}
+      onPress={() => router.push(`/(root)/property/${property.id}`)}
       className="w-72 mr-4 rounded-3xl overflow-hidden bg-white"
       style={{
         shadowColor: "#000",
@@ -22,7 +22,11 @@ export default function FeaturedCard({ property }: { property: Property }) {
     >
       {/* Image */}
       <Image
-        source={{ uri: property.images[0] }}
+        source={
+          property.images.length > 0
+            ? { uri: property.images[0] }
+            : require("@/assets/images/kribb.png")
+        }
         className="w-full h-44"
         resizeMode="cover"
       />

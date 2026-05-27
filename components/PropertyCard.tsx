@@ -22,7 +22,7 @@ export default function PropertyCard({
 
   return (
     <TouchableOpacity
-      //   onPress={() => router.push(`/(root)/property/${property.id}`)}
+      onPress={() => router.push(`/(root)/property/${property.id}`)}
       className="flex-row bg-white rounded-2xl mb-4 overflow-hidden"
       style={{
         shadowColor: "#000",
@@ -35,26 +35,46 @@ export default function PropertyCard({
     >
       {/* Image */}
       <Image
-        source={{ uri: property.images[0] }}
+        source={
+          property.images.length > 0
+            ? { uri: property.images[0] }
+            : require("@/assets/images/kribb.png")
+        }
         className="w-28 h-28"
         resizeMode="cover"
       />
 
       {/* Info */}
       <View className="flex-1 p-3 justify-between">
-        <View>
-          <Text
-            className="text-sm font-bold text-gray-800 mb-1"
-            numberOfLines={1}
-          >
-            {property.title}
-          </Text>
-          <View className="flex-row items-center gap-1">
-            <Ionicons name="location-outline" size={11} color="#6B7280" />
-            <Text className="text-xs text-gray-500" numberOfLines={1}>
-              {property.city}
+        <View className="flex-1 flex-row justify-between">
+          <View>
+            <Text
+              className="text-sm font-bold text-gray-800 mb-1"
+              numberOfLines={1}
+            >
+              {property.title}
             </Text>
+            <View className="flex-row items-center gap-1">
+              <Ionicons name="location-outline" size={11} color="#6B7280" />
+              <Text className="text-xs text-gray-500" numberOfLines={1}>
+                {property.city}
+              </Text>
+            </View>
           </View>
+          {/* Save Button */}
+          {/* {showSave && ( */}
+          <TouchableOpacity
+            onPress={toggleSave}
+            disabled={saveLoading}
+            className="w-10 items-end"
+          >
+            <Ionicons
+              name={isSaved ? "heart" : "heart-outline"}
+              size={18}
+              color={isSaved ? "#EF4444" : "#9CA3AF"}
+            />
+          </TouchableOpacity>
+          {/* )} */}
         </View>
 
         <View className="flex-row items-center justify-between">
@@ -82,21 +102,6 @@ export default function PropertyCard({
           </View>
         </View>
       </View>
-
-      {/* Save Button */}
-      {showSave && (
-        <TouchableOpacity
-          onPress={toggleSave}
-          disabled={saveLoading}
-          className="w-10 items-center pt-3"
-        >
-          <Ionicons
-            name={isSaved ? "heart" : "heart-outline"}
-            size={18}
-            color={isSaved ? "#EF4444" : "#9CA3AF"}
-          />
-        </TouchableOpacity>
-      )}
     </TouchableOpacity>
   );
 }
